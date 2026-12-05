@@ -206,9 +206,13 @@ function toast(msg) {
 }
 function openModal(html) {
   document.getElementById("modalBox").innerHTML = html;
-  document.getElementById("modalBackdrop").hidden = false;
+  const bd = document.getElementById("modalBackdrop");
+  bd.hidden = false; bd.style.display = "grid";
 }
-function closeModal() { document.getElementById("modalBackdrop").hidden = true; }
+function closeModal() {
+  const bd = document.getElementById("modalBackdrop");
+  bd.hidden = true; bd.style.display = "none";
+}
 document.getElementById("modalBackdrop").addEventListener("click", e => { if (e.target.id === "modalBackdrop") closeModal(); });
 
 function checkBtn(done, action, id) {
