@@ -501,7 +501,7 @@ function renderProducts() {
     if (!items.length) return "";
     const rows = items.map(p => `<div class="prod-item">
       <div class="item-main"><div class="item-title">${esc(p.name)}${p.status === "tobuy" ? `<span class="tag tobuy">to buy</span>` : ""}</div>${p.note ? `<div class="item-note">${esc(p.note)}</div>` : ""}</div>
-      <span style="display:flex;gap:6px;flex-wrap:wrap;justify-content:flex-end">
+      <span class="prod-actions">
         <button class="chip-btn ${p.status === "tobuy" ? "on" : ""}" data-action="prod-status" data-id="${p.id}:tobuy">To buy</button>
         <button class="chip-btn ${p.status === "have" ? "on" : ""}" data-action="prod-status" data-id="${p.id}:have">Got it</button>
         <button class="chip-btn" data-action="prod-del" data-id="${p.id}">Delete</button>
