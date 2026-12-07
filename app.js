@@ -2,7 +2,7 @@
 /* Cairn Routine v2: a calm daily dashboard. Data lives in localStorage. */
 
 const APP_NAME = "Cairn Routine";
-const APP_VERSION = "2.0.0";
+const APP_VERSION = "2.0.2";
 const STORE_KEY = "cairn-routine-v1";
 const TABS = ["Today", "Work", "Calendar", "Groceries", "Self-care", "Fitness", "Notebook", "Money", "Rules"];
 const MOODS = ["Heavy", "Low", "Okay", "Good", "Bright"];
@@ -340,7 +340,7 @@ function categoryProgress(key) {
 function ringSVG(pct, size) {
   const r = (size / 2) - 3, c = 2 * Math.PI * r;
   const off = c * (1 - Math.min(pct, 100) / 100);
-  return `<svg width="${size}" height="${size}"><circle cx="${size/2}" cy="${size/2}" r="${r}" fill="none" stroke="var(--line)" stroke-width="3.5"/><circle cx="${size/2}" cy="${size/2}" r="${r}" fill="none" stroke="var(--green)" stroke-width="3.5" stroke-linecap="round" stroke-dasharray="${c}" stroke-dashoffset="${off}"/></svg>`;
+  return `<svg width="${size}" height="${size}" viewBox="0 0 ${size} ${size}"><circle cx="${size/2}" cy="${size/2}" r="${r}" fill="none" stroke="var(--line)" stroke-width="3.5"/><circle cx="${size/2}" cy="${size/2}" r="${r}" fill="none" stroke="var(--green)" stroke-width="3.5" stroke-linecap="round" stroke-dasharray="${c}" stroke-dashoffset="${off}"/></svg>`;
 }
 function stonesSVG(cats) {
   const stones = [
@@ -387,6 +387,8 @@ function toggleIn(arr, id) { const i = arr.indexOf(id); if (i >= 0) arr.splice(i
 
 function renderTabs() {
   tabsEl.innerHTML = TABS.map(t => `<button class="tab ${view.tab === t ? "active" : ""}" data-action="tab" data-id="${t}" role="tab">${t}</button>`).join("");
+  const act = tabsEl.querySelector ? tabsEl.querySelector(".tab.active") : null;
+  if (act && act.scrollIntoView) act.scrollIntoView({ inline: "center", block: "nearest" });
 }
 function render() {
   renderTabs();
